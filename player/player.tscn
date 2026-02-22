@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bgqu042vkk2jj"]
+
+[ext_resource type="Script" uid="uid://bmbswpp1y34gq" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://fxsyr4f5it5d" path="res://player/smooth_camera.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://cnmpasqdeiymq" path="res://player/crosshair.gd" id="3_g1dw6"]
+[ext_resource type="PackedScene" uid="uid://0mecb5mbamv1" path="res://weapons/SMG.tscn" id="3_yw30f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oul6g"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1599364360 groups=["player"]]
+script = ExtResource("1_oul6g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=165341819 groups=["player"]]
+mesh = SubResource("CapsuleMesh_kqu6x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1787353556 groups=["player"]]
+shape = SubResource("CapsuleShape3D_oul6g")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=554797815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="SmoothCamera" type="Camera3D" parent="CameraPivot" unique_id=1762308068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+script = ExtResource("2_rkbax")
+
+[node name="SMG" parent="CameraPivot/SmoothCamera" unique_id=1150825200 instance=ExtResource("3_yw30f")]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1835939641]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Control" parent="CenterContainer" unique_id=1635048271]
+layout_mode = 2
+script = ExtResource("3_g1dw6")
