@@ -3,8 +3,76 @@
 [ext_resource type="PackedScene" uid="uid://bguxms18cue54" path="res://weapons/hitscan_weapon.tscn" id="1_8d1xs"]
 [ext_resource type="PackedScene" uid="uid://xpopq60rbjrh" path="res://weapons/assets/SMG.glb" id="2_ecj8m"]
 
-[node name="SMG" unique_id=1150825200 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_8d1xs")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ecj8m"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="Curve" id="Curve_2e2in"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_blfxq"]
+curve = SubResource("Curve_2e2in")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sdkme"]
+direction = Vector3(0, 0, -1)
+spread = 5.0
+initial_velocity_min = 6.0
+initial_velocity_max = 8.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_blfxq")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7n806"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="SMG" unique_id=1150825200 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_8d1xs")]
 weapon_mesh = NodePath("SMG")
+muzzle_flash = NodePath("MuzzleFlash")
+automatic = true
 
 [node name="SMG" parent="." index="1" unique_id=1968758782 instance=ExtResource("2_ecj8m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.35, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.35, -1.8)
+
+[node name="Suppressors_003" parent="SMG" index="0" unique_id=932438553]
+layers = 2
+
+[node name="Part_024" parent="SMG" index="1" unique_id=294583106]
+layers = 2
+
+[node name="Rail_009" parent="SMG" index="2" unique_id=1607600347]
+layers = 2
+
+[node name="Grip_017" parent="SMG" index="3" unique_id=1399203785]
+layers = 2
+
+[node name="Charger_011" parent="SMG" index="4" unique_id=1422590963]
+layers = 2
+
+[node name="Scope_016" parent="SMG" index="5" unique_id=1898379438]
+layers = 2
+
+[node name="Part_029" parent="SMG" index="6" unique_id=252517361]
+layers = 2
+
+[node name="Part_030" parent="SMG" index="7" unique_id=1464051728]
+layers = 2
+
+[node name="Gun butt_012" parent="SMG" index="8" unique_id=1356510080]
+layers = 2
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="." index="3" unique_id=189886029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.309, -2.9)
+layers = 2
+material_override = SubResource("StandardMaterial3D_ecj8m")
+cast_shadow = 0
+emitting = false
+lifetime = 0.06999999999999999
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_sdkme")
+draw_pass_1 = SubResource("BoxMesh_7n806")
+
+[editable path="SMG"]

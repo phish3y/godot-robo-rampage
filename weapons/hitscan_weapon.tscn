@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bguxms18cue54"]
 
 [ext_resource type="Script" uid="uid://ddi0qctxkb4xs" path="res://weapons/hitscan_weapon.gd" id="1_24x21"]
+[ext_resource type="PackedScene" uid="uid://k4kmigs1rsre" path="res://weapons/sparks.tscn" id="2_nnki3"]
 
 [node name="HitscanWeapon" type="Node3D" unique_id=1150825200]
 script = ExtResource("1_24x21")
+sparks_scene = ExtResource("2_nnki3")
 
 [node name="CooldownTimer" type="Timer" parent="." unique_id=1027602678]
 one_shot = true

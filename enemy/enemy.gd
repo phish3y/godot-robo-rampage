@@ -1,8 +1,11 @@
 extends CharacterBody3D
+class_name Enemy
 
 const SPEED = 5.0
 
+@export var max_hitpoints: int = 100
 @export var attack_range: float = 1.5
+@export var attack_damage: int = 20
 
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -10,6 +13,12 @@ const SPEED = 5.0
 var player: Player
 var provoked: bool = false
 var aggro_range: float = 12.0
+var hitpoints: int = self.max_hitpoints:
+	set(h):
+		hitpoints = h
+		if hitpoints <= 0:
+			self.queue_free()
+		self.provoked = true
 
 func _ready() -> void:
 	player = self.get_tree().get_first_node_in_group("player") as Player
@@ -52,4 +61,4 @@ func look_at_target(direction: Vector3) -> void:
 
 # keyframed in attack animation
 func attack() -> void:
-	print("attack")
+	self.player.hitpoints -= self.attack_damage

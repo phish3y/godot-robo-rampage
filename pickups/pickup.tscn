@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ctgrqsudug5ti"]
+
+[ext_resource type="Script" uid="uid://1kwmep1rjb50" path="res://pickups/pickup.gd" id="1_ra232"]
+[ext_resource type="Shader" uid="uid://dpyfgrmerc6n2" path="res://pickups/fresnel_aura.tres" id="2_0ketk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ckwn"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ra232"]
+radius = 1.0
+
+[sub_resource type="Animation" id="Animation_ra232"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AmmoMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.78539824, 0, 0.7853982)]
+}
+
+[sub_resource type="Animation" id="Animation_0ketk"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AmmoMesh:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0.78539824, 0, 0.7853982), Vector3(0.7853982, 6.2831855, 0.7853982)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i5kuo"]
+_data = {
+&"RESET": SubResource("Animation_ra232"),
+&"idle": SubResource("Animation_0ketk")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5kuo"]
+render_priority = 0
+shader = ExtResource("2_0ketk")
+
+[sub_resource type="SphereMesh" id="SphereMesh_pbiw3"]
+
+[node name="Pickup" type="Area3D" unique_id=278463851]
+script = ExtResource("1_ra232")
+
+[node name="AmmoMesh" type="MeshInstance3D" parent="." unique_id=798717765]
+transform = Transform3D(0.7071067, -0.7071067, 0, 0.4999999, 0.4999999, -0.70710677, 0.49999997, 0.49999997, 0.70710665, 0, 0, 0)
+mesh = SubResource("BoxMesh_1ckwn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1825965841]
+shape = SubResource("SphereShape3D_ra232")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1821856315]
+libraries/ = SubResource("AnimationLibrary_i5kuo")
+autoplay = &"idle"
+
+[node name="FresnelAura" type="MeshInstance3D" parent="." unique_id=951893379]
+material_override = SubResource("ShaderMaterial_i5kuo")
+mesh = SubResource("SphereMesh_pbiw3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
